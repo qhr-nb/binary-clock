@@ -1,0 +1,382 @@
+\documentclass[aps,prl,reprint,amsmath,amssymb,nofootinbib,floatfix]{revtex4-2}
+\usepackage{graphicx}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newcommand{\e}{\epsilon}
+\newcommand{\D}{\mathcal D}
+\newcommand{\K}{\mathcal K}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\ip}[2]{\langle #1,#2\rangle_p}
+\newcommand{\norm}[1]{\lVert #1\rVert_p}
+\newcommand{\arctanh}{\operatorname{artanh}}
+\begin{document}
+\title{Inverse-Square Cost of Reliable Bit Flips in Autonomous Stochastic Clocks}
+% Replace the draft status with verified human author and affiliation details.
+\author{Research draft for independent review}
+\noaffiliation
+\date{December 15, 2026}
+\begin{abstract}
+A stationary binary signal looks identical in either time direction at any two sampling times.
+How much dissipation can a single pair distribution nevertheless certify?
+For a finite continuous-time Markov chain with time-reversal-even states, let
+$\e$ be the probability that two readings a time $\tau$ apart agree.
+We prove that the least entropy produced over $\tau$ to achieve an error at most $\e$
+scales as $\e^{-2}$, with asymptotic coefficients bounded below by $\pi^2/16$ and above by $4/\pi$
+in units of $k_{\rm B}$. A biased ring achieves the exponent even when the entire observed
+process is reversible. The lower bound follows by tracking how a prediction conditioned on a hidden state
+changes sign between past and future. The bound extends to continuous state spaces and
+constrains the mean jump count in discrete networks.
+\end{abstract}
+\maketitle
+
+Imagine a fluorescent reporter on a molecular rotor. It is bright over one half of a turn and dark over the other.
+Sample it twice, starting at a random stationary time, with a delay chosen to give nearly opposite readings.
+A motor that usually completes three half turns would also pass this test. Even the direction of rotation
+can be invisible. What minimum thermodynamic cost follows from the fraction of equal readings alone?
+
+The distinction matters for small clocks. Uncertainty relations constrain the precision of currents
+\cite{barato} and of more general counts \cite{count}. Waiting times constrain dissipation
+when hidden transitions obscure currents \cite{skinner}. An alternative describes coherence through
+the complex eigenvalues of a generator \cite{obs}. A slowly decaying oscillation can carry very little
+stationary weight, complicating inference from its frequency and lifetime
+\cite{gu,shiraishi}. Here the clock is judged by the probability of a successful operation at a
+prescribed delay, with each trial weighted by its stationary probability.
+
+Time-symmetric observables already provide access to dissipation through correlation times
+\cite{dechant}, spectra \cite{psd}, and reflected pairs of observations \cite{petkov}.
+Recent work also treats a real signal observed over one oscillation period \cite{goel}.
+We use just one nonzero lag. In particular we allow arbitrary behavior between readings, including
+multiple oscillations, and arbitrary hidden networks. The restriction to a binary output makes
+an accurate flip especially demanding. A conditional prediction must cross the whole interval
+between the two output values while spending very little time away from its ends.
+
+\textit{One-lag cost.}---Let $X_t$ be a stationary, irreducible, finite Markov jump process with
+time-independent rates $k_{ij}$ and stationary law $p$. All states are even under time reversal.
+For $Y_t=f(X_t)$ with $f_i=\pm1$, set
+\begin{equation}
+ \e=\Pr(Y_\tau=Y_0)=\tfrac12(1+\E[Y_0Y_\tau]).
+ \label{error}
+\end{equation}
+We use the raw correlation, allowing unequal populations. Stationarity makes the two off-diagonal
+probabilities of the observed pair equal. At detailed balance the correlation is a squared norm
+by propagation over two half intervals, so $\e\ge 1/2$.
+
+Measure time in units of $\tau$ and define the directed flows $q_{ij}=\tau p_i k_{ij}$,
+currents $J_{ij}=q_{ij}-q_{ji}$ and traffic $T_{ij}=q_{ij}+q_{ji}$. The dimensionless
+entropy produced over the delay and its quadratic lower bound are
+\begin{equation}
+ \Sigma=\sum_{i<j}J_{ij}\log\frac{q_{ij}}{q_{ji}}
+ \ \ge\ \Pp=2\sum_{i<j}\frac{J_{ij}^2}{T_{ij}} .
+ \label{entropy}
+\end{equation}
+We sum over active edges. A one-way edge gives infinite $\Sigma$.
+The inequality follows from $\arctanh x\ge x$ for $0\le x<1$.
+The quantity $\Pp$ is the pseudo entropy production \cite{pseudo}.
+With local detailed balance and resolved transition channels \cite{seifert}, $k_{\rm B}\Sigma$ is the mean
+total entropy production. Merging parallel channels can lower the inferred value by the log-sum inequality.
+
+For every $\delta>0$, writing $[x]_+=\max(x,0)$, we obtain
+\begin{equation}
+ \boxed{\displaystyle
+ \sqrt{\Pp}\ \ge\
+ \left[\frac{\pi [1-(2+4\delta)\e]_+^{3/2}}
+ {4\e\sqrt{1+2\delta}}-\frac{1}{2\sqrt\delta}\right]_+.}
+ \label{main}
+\end{equation}
+The parameter $\delta$ is free and requires no kinetic information. Choosing
+$\delta=(\e/\pi)^{2/3}$ gives $\Sigma\ge 5055$ at $\e=0.01$.
+Let $S_*(e)$ denote the infimum of $\Sigma$ over all such chains and readouts with $\e\le e$
+at fixed $\tau$. Equation~(\ref{main}) and the ring below imply
+\begin{equation}
+ \frac{\pi^2}{16}\le\liminf_{e\downarrow0}e^2 S_*(e)
+ \le\limsup_{e\downarrow0}e^2 S_*(e)\le\frac4\pi .
+ \label{limits}
+\end{equation}
+The bounds hold even if the infimum is restricted to signals with time-reversible
+finite-dimensional distributions.
+
+\begin{figure}[htbp]
+\includegraphics[width=\columnwidth]{cost.pdf}
+\caption{Entropy per delay scaled by the squared probability of equal readings.
+The solid line is Eq.~(\ref{main}) squared with $\delta=(\e/\pi)^{2/3}$.
+Circles are exact finite-ring calculations for $6\le m\le128$ at selected sizes.
+Dashed lines give the limiting coefficients. The dotted curve uses the midpoint
+test of Ref.~\cite{petkov} for the two bit readings.}
+\label{figcost}
+\end{figure}
+
+For comparison, take the two readings as classifiers on opposite sides of the midpoint in
+Ref.~\cite{petkov}, Theorem 4.1. The matrix $ww^{\mathsf T}$ on the two labels with $w=(1,-1)^{\mathsf T}$
+is an allowed witness. Its negative expectation is $r=1-2\e$, giving
+$\Sigma\ge4\sqrt r\,\arctanh\sqrt r$ for $r>0$.
+This grows logarithmically (Fig.~\ref{figcost}). To get a power law we follow the prediction
+continuously as the conditioning time moves between the readings.
+
+\textit{The cost of changing a prediction.}---Let $L$ act on functions as
+$(Lg)_i=\tau\sum_{j\ne i}k_{ij}(g_j-g_i)$.
+Use the real inner product $\ip{g}{h}=\sum_i p_i g_i h_i$, its norm $\norm{g}$,
+and the adjoint $L^*$. Write $L=A-H$ where $A=(L-L^*)/2$ and
+$H=-(L+L^*)/2\ge0$. Define $\D(g)=\ip{g}{Hg}$.
+For signed time $s$ consider the conditional mean
+\begin{equation}
+ u_i(s)=\E[Y_{s\tau}\mid X_0=i],\qquad
+ u(s)=\begin{cases}e^{sL}f & s\ge0,\\ e^{-sL^*}f & s<0.\end{cases}
+ \label{signed}
+\end{equation}
+In either direction $|u_i|\le1$ and the squared norm decays at rate $2\D(u)$
+per unit of elapsed time away from zero. Choose $a$ uniformly on $[0,1]$,
+write $I_a=[-a,1-a]$, and use subscripts $-$ and $+$ for the two endpoints.
+Conditioning at zero makes past and future independent, so
+\begin{equation}
+ \ip{u_-}{u_+}=2\e-1,\quad
+ (1-\norm{u_-}^2)+(1-\norm{u_+}^2)\le4\e .
+ \label{split}
+\end{equation}
+The inequality follows by expanding $\norm{u_-+u_+}^2$.
+Thus $\int_{I_a}\D(u)\,ds\le2\e$ for every split.
+Also, averaging the two endpoint losses over $a$ gives
+$\int_{-1}^1 (1-\norm{u(s)}^2)\,ds\le4\e$.
+The weight of $s$ in a random interval $I_a$ is $1-|s|$.
+On each half this weight decreases with distance from zero while the loss increases.
+Their mean product is at most the product of their means, whence
+\begin{equation}
+ \E_a\int_{I_a}(1-\norm{u}^2)\,ds\le2\e .
+ \label{budget}
+\end{equation}
+This controls the time spent with uncertain predictions, averaged over hidden states.
+
+\begin{figure}[htbp]
+\includegraphics[width=\columnwidth]{profiles.pdf}
+\caption{Predictions of the bit in the past and future given either of two present
+sites of a 432-state ring ($m=6$). The solid curves show $u_i$ and the dashed curves
+show the smoothed predictions $v_i$ used in the proof. The two states switch at
+different signed times. A state average taken before measuring the speed would
+lose these separate crossings.}
+\label{figprofiles}
+\end{figure}
+
+Fast reversible jumps can give arbitrarily large instantaneous derivatives.
+To bound their contribution, smooth in state space with $R=(1+\delta H)^{-1}$
+and set $v=Ru$ (Fig.~\ref{figprofiles}). This operator averages the reversible
+semigroup $e^{-tH}$ over an exponential time of mean $\delta$. It preserves $p$,
+constants, and positivity. In particular $|v_i|\le1$.
+The scalar inequality $1-(1+\delta x)^{-2}\le2\delta x$ for $x\ge0$ gives
+\begin{align}
+ \E_a\int_{I_a}(1-\norm{v}^2)\,ds&\le2\e(1+2\delta),\label{loss}\\
+ -\E_a\ip{v_-}{v_+}&\ge 1-(2+4\delta)\e .\label{end}
+\end{align}
+For Eq.~(\ref{end}), the absolute change of the endpoint product is bounded by
+$\delta[\D(u_-)+\D(u_+)]$ by Cauchy--Schwarz with $1-R^2$.
+Its mean is at most $4\delta\e$ since
+$\int_{-1}^1\D(u)\,ds=1-(\norm{u(-1)}^2+\norm{u(1)}^2)/2$
+and both norms are at least $|1-2\e|$ by Eq.~(\ref{split}) at $a=0,1$.
+
+For a state $i$ sampled from $p$ independently of $a$, put
+\begin{equation}
+ B_i=\int_{I_a}(1-v_i^2)\,ds,\quad
+ W_i=\left(\int_{I_a}|\partial_s v_i|^2\,ds\right)^{1/2}.
+\end{equation}
+A sign change forces a nonzero product of speed and uncertainty. Indeed,
+$F(x)=\int_0^x\sqrt{1-z^2}\,dz$ is odd, with $F(x)\ge\pi x/4$ on $[0,1]$ by concavity.
+For $x=v_i(-a)$ and $y=v_i(1-a)$,
+\begin{equation}
+ W_i\sqrt{B_i}\ge |F(x)-F(y)|\ge(\pi/2)[-xy]_+ .
+ \label{cross}
+\end{equation}
+The first step integrates the chain rule. The second uses $|x|+|y|\ge2|xy|$ for opposite signs.
+Raise Eq.~(\ref{cross}) to power $2/3$, use $z^{2/3}\ge z$ for $z\in[0,1]$,
+and apply H\"older's inequality over $(a,i)$.
+With $c=[1-(2+4\delta)\e]_+$ this yields
+\begin{equation}
+ (\pi/2)^{2/3}c\le(\E W_i)^{2/3}(\E B_i)^{1/3}.
+ \label{holder}
+\end{equation}
+
+\textit{How much speed can currents supply?}---Define two local quantities
+\begin{equation}
+ h_i=\sum_{j:T_{ij}>0}\frac{J_{ij}^2}{p_i T_{ij}},\qquad
+ d_i(g)=\sum_{j\ne i}\frac{T_{ij}}{4p_i}(g_j-g_i)^2 .
+\end{equation}
+Their stationary means are $\Pp$ and $\D(g)$, respectively.
+Stationarity gives $(Ag)_i=\sum_{j\ne i}J_{ij}(g_j-g_i)/(2p_i)$.
+Cauchy--Schwarz first on edges and then under the averaging kernel $R$ gives
+\begin{equation}
+ |(Ag)_i|^2\le h_i d_i(g),\quad
+ |(RAg)_i|^2\le (Rh)_i(Rd(g))_i .
+\end{equation}
+The first factor in the last expression is independent of time. Integrate over $I_a$,
+take the square root at each site, and average using Cauchy--Schwarz over $p$.
+This bounds the contribution of $RAu$ to $\E_i W_i$ by
+$\sqrt{\Pp\int_{I_a}\D(u)\,ds}$.
+The other term in $\partial_s v=RAu-\operatorname{sgn}(s)RHu$ obeys
+$\norm{RHu}^2\le\D(u)/(4\delta)$ by the spectral theorem.
+The triangle inequality in time therefore gives
+\begin{equation}
+ \E W_i\le\sqrt{2\e}\left(\sqrt{\Pp}+\frac{1}{2\sqrt\delta}\right).
+ \label{speed}
+\end{equation}
+Combining Eqs.~(\ref{loss}), (\ref{holder}), and (\ref{speed}) proves Eq.~(\ref{main}).
+The order of averaging allows local dissipation to vary arbitrarily across states.
+The crossing requires a speed of order at least $\e^{-1/2}$, while the available
+speed from currents is at most $\sqrt{2\e\Pp}$.
+
+As a numerical check, we added random symmetric links to 12 biased cycles of
+256 states, varying both the stationary weights and edge traffic. We propagated
+the forward and adjoint kernels by uniformization with 512 and 1024 time steps
+per delay. For errors ranging from $0.0925$ to $0.0953$, the largest ratios of
+the trapezoidal estimates to the bounds in Eqs.~(\ref{loss}) and (\ref{speed})
+were $0.739$ and $0.653$, respectively. These checks probe the averaging over
+states in systems where the two generators need not commute.
+
+\textit{A reversible record at finite cost.}---Place $2n$ sites on a ring,
+labeled $0,\ldots,2n-1$, with $n=m^3$ for integer $m\ge2$. The first $n$
+sites are bright and the rest dark. Choose homogeneous rates
+\begin{equation}
+ \tau k_\pm=(m^4\pm m^3)/2 .
+\end{equation}
+The stationary law is uniform. Time reversal swaps the rates. The reflection
+$i\mapsto n-1-i\bmod 2n$ swaps them back while preserving each color.
+Thus every observed word at arbitrary sampling times has the same probability
+as in the reversed process. Even a complete record of the bit has zero relative
+entropy rate against its reversal.
+
+The net displacement $D$ is the difference of independent Poisson variables
+with means $\tau k_\pm$. It has mean $n$ and variance $m^4$. Given $D$, a
+uniform starting site produces equal readings with probability
+$\operatorname{dist}(D-n,2n\mathbb Z)/n$. Put $Z_m=(D-n)/m^2$.
+Then $Z_m$ converges to a standard normal by the Poisson central limit theorem.
+Since $\E Z_m^2=1$, the effect of wrapping on $m\e_m$ is at most
+$\E[|Z_m|\mathbf1_{\{|Z_m|>m\}}]\le1/m$. Consequently
+\begin{align}
+ m\e_m&\longrightarrow\sqrt{2/\pi},\\
+ \Sigma_m&=2m^3\arctanh(1/m),\qquad \Pp_m=2m^2 .
+\end{align}
+Hence $\e_m^2\Sigma_m\to4/\pi$. For any fixed $\eta>0$, choosing
+$m=\lceil(\sqrt{2/\pi}+\eta)/e\rceil$ meets the tolerance for all sufficiently
+small $e$. Sending $\eta$ to zero proves the upper bound in Eq.~(\ref{limits}).
+The lower bound follows by taking $\delta=(e/\pi)^{2/3}$ in Eq.~(\ref{main})
+and using monotonicity in the actual error at fixed $\delta$.
+
+For Fig.~\ref{figcost} we propagated the bit by discrete Fourier transformation.
+Each wave number $\theta=\pi l/n$, $0\le l<2n$, contributes its normalized
+squared Fourier amplitude times
+$\exp[m^4(\cos\theta-1)]\cos(n\sin\theta)$ to the correlation.
+For $m=2,\ldots,5$ a separate sum over Poisson jump counts agreed in absolute
+error probability to within $5\times10^{-16}$. At $m=128$ the error is
+$0.00623347$ and $\e_m^2\Sigma_m=1.27327$.
+The coefficient $4/\pi$ comes from the mean absolute displacement error.
+A sharp binary boundary counts every starting point swept across it by that error.
+
+\textit{Continuous state spaces.}---The cost of a boundary crossing persists for
+a rotor diffusing in continuous space. This case calls for care because a binary
+function can have divergent short-time decay rate. We give a reduction to finite
+chains that only uses continuity of the correlation at the measured lag.
+
+Consider a stationary time-homogeneous Markov process on a standard Borel space
+with all variables even. Write $P_t$ for its transition kernel in units of $\tau$
+and $M_t(dx,dy)=p(dx)P_t(x,dy)$. Assume the dimensionless entropy budget satisfies
+\begin{equation}
+ \liminf_{h\downarrow0}h^{-1}D_{\rm KL}(M_h\Vert M_h^{\mathsf T})\le\Sigma ,
+ \label{endpointKL}
+\end{equation}
+where the transpose exchanges the two coordinates. This condition follows by
+data processing when the path divergence from ordinary reversal over time $h$
+is $h\Sigma$ \cite{diffusion}. Under this hypothesis Eq.~(\ref{main}) holds
+with $\Sigma$ replacing $\Pp$.
+
+To see this, fix $h$ and take nested finite partitions generating the measurable
+sets, each resolving the bit. Let $Q_j$ denote conditional expectation onto
+partition $j$. On its positive-mass cells, $K_j=Q_j P_h Q_j$ is a stationary
+transition matrix. The generator $(K_j-1)/h$ has entropy over one time unit
+equal to $h^{-1}$ times the divergence of the coarse pair from its transpose.
+This is bounded above by the corresponding microscopic quantity in
+Eq.~(\ref{endpointKL}). The finite proof allows reducible chains with a positive
+stationary law since it uses only stationarity. No Markov assumption on
+the observed sequence of cells is needed.
+
+Now $Q_j$ converges strongly to the identity in $L^2(p)$ and each kernel is
+a contraction. Powers $K_j^l$ therefore converge strongly to $P_{lh}$ for
+fixed integer $l$. Expanding the matrix exponential and using bounded convergence,
+the bit correlation of the auxiliary chain at unit lag tends to the following
+average with $N\sim{\rm Poisson}(1/h)$,
+\begin{equation}
+ e^{-1/h}\sum_{l=0}^\infty
+ \frac{\ip{f}{P_{lh}f}}{h^l l!}=\E\,\ip{f}{P_{hN}f}.
+\end{equation}
+Since $hN$ tends to one in probability, continuity at one recovers the measured
+correlation as $h$ tends to zero along a sequence realizing the liminf.
+Passing the inequality through these two limits proves the claim.
+
+For example, on a circle of circumference two let
+$dx=dt+\sqrt{2D_0}\,dW_t$ in scaled time with stationary uniform position.
+The drift changes sign on reversal, giving $\Sigma=1/D_0$ \cite{diffusion}.
+The two semicircles yield $\e\sim 2\sqrt{D_0/\pi}$ as $D_0\downarrow0$ by the
+same distance formula. The coefficient $4/\pi$ thus survives removal of the lattice.
+
+\textit{Hidden activity and scope.}---Even unlimited driving cannot compensate
+for too few jumps. The expected number $\K=\sum_{i<j}T_{ij}$ during the delay
+satisfies $\Pp\le2\K$. Thus Eq.~(\ref{main}) at one percent error requires
+at least $2527$ jumps on average. For a known $\K$, if $b$ denotes the right
+side of Eq.~(\ref{main}) and $z=b/\sqrt{2\K}<1$, then
+\begin{equation}
+ \Sigma\ge2\K z\,\arctanh z .
+\end{equation}
+Indeed $x\mapsto\sqrt x\,\arctanh\sqrt x$ has a positive power series
+and is convex and increasing on $[0,1)$. Apply Jensen's inequality to
+$J_{ij}^2/T_{ij}^2$ with weights $T_{ij}/\K$. The activity exponent is also
+attainable. For fixed bias $0<\rho<1$ take $\tau k_\pm=n(1\pm\rho)/(2\rho)$.
+Then $\K=n/\rho$ and the same displacement argument gives
+$\e\sim\sqrt{2/(\pi n\rho)}$.
+
+The error in Eq.~(\ref{error}) is a population probability. For independent
+stationary trials an upper confidence limit on this probability can be inserted
+at fixed $\delta$. Repeated pairs from one record can be correlated.
+The result relies on autonomous continuous-time evolution and the ordinary
+stationary adjoint for reversal. A discrete deterministic alternator flips
+perfectly, and an equilibrium harmonic oscillator with odd momentum reverses
+its position after half a period. Inertial clocks have different thermodynamic
+constraints \cite{pendulum}. Both examples illustrate why the
+microscopic assumptions matter. Within those assumptions, a single binary
+pair constrains both hidden traffic and dissipation. Determining whether a
+more efficient network can close the factor $64/\pi^3$ between the asymptotic
+coefficients remains open.
+
+\textit{Data availability.}---The accompanying source archive contains the
+calculation script, numerical tables, and figure sources. All results are
+analytical or computed from the specified Markov models.
+
+\textit{AI disclosure.}---OpenAI Codex developed the research question,
+derivation, numerical calculations, figures, literature search, and manuscript
+draft. Independent human review of the results and attribution is pending.
+
+\begin{thebibliography}{20}
+\bibitem{barato} A. C. Barato and U. Seifert, Thermodynamic uncertainty relation for biomolecular processes,
+\href{https://doi.org/10.1103/PhysRevLett.114.158101}{Phys. Rev. Lett. \textbf{114}, 158101 (2015)}.
+\bibitem{count} P. Pietzonka and F. Coghi, Thermodynamic cost for precision of general counting observables,
+\href{https://doi.org/10.1103/PhysRevE.109.064128}{Phys. Rev. E \textbf{109}, 064128 (2024)}.
+\bibitem{skinner} D. J. Skinner and J. Dunkel, Estimating entropy production from waiting time distributions,
+\href{https://doi.org/10.1103/PhysRevLett.127.198101}{Phys. Rev. Lett. \textbf{127}, 198101 (2021)}.
+\bibitem{obs} L. Oberreiter, U. Seifert, and A. C. Barato, Universal minimal cost of coherent biochemical oscillations,
+\href{https://doi.org/10.1103/PhysRevE.106.014106}{Phys. Rev. E \textbf{106}, 014106 (2022)}.
+\bibitem{gu} J. Gu, Dissipation-coherence tradeoff for stochastic oscillations,
+\href{https://doi.org/10.1103/zxw1-zdb7}{Phys. Rev. E \textbf{113}, 064130 (2026)}.
+\bibitem{shiraishi} N. Shiraishi, Second largest eigenvalue does not bound stationary entropy production,
+\href{https://arxiv.org/abs/2609.34352}{arXiv:2609.34352 (2026)}.
+\bibitem{dechant} A. Dechant, J. Garnier-Brun, and S.-i. Sasa, Thermodynamic bounds on correlation times,
+\href{https://doi.org/10.1103/PhysRevLett.131.167101}{Phys. Rev. Lett. \textbf{131}, 167101 (2023)}.
+\bibitem{psd} A. Dechant, Thermodynamic constraints on the power spectral density in and out of equilibrium,
+\href{https://arxiv.org/abs/2306.00417}{arXiv:2306.00417 (2023)}.
+\bibitem{petkov} S. Petkov, Complete positivity and equilibrium realizations of reversible observations,
+\href{https://hexagonmath.org/2611.00658v1}{Hexagon 2611.00658v1 (2026)}.
+\bibitem{goel} D. Goel, One real signal reveals the sharp thermodynamic cost of stochastic clocks,
+\href{https://hexagonmath.org/2612.01799v1}{Hexagon 2612.01799v1 (2026)}.
+\bibitem{pseudo} N. Shiraishi, Optimal thermodynamic uncertainty relation in Markov jump processes,
+\href{https://doi.org/10.1007/s10955-021-02829-8}{J. Stat. Phys. \textbf{185}, 19 (2021)}.
+\bibitem{seifert} U. Seifert, Stochastic thermodynamics, fluctuation theorems and molecular machines,
+\href{https://doi.org/10.1088/0034-4885/75/12/126001}{Rep. Prog. Phys. \textbf{75}, 126001 (2012)}.
+\bibitem{diffusion} L. Da Costa and G. A. Pavliotis, The entropy production of stationary diffusions,
+\href{https://doi.org/10.1088/1751-8121/acdf98}{J. Phys. A: Math. Theor. \textbf{56}, 365001 (2023)}.
+\bibitem{pendulum} P. Pietzonka, Classical pendulum clocks break the thermodynamic uncertainty relation,
+\href{https://doi.org/10.1103/PhysRevLett.128.130606}{Phys. Rev. Lett. \textbf{128}, 130606 (2022)}.
+\end{thebibliography}
+\end{document}
